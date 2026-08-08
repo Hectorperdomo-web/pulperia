@@ -1,0 +1,2284 @@
+```html
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Pulpería Abdiel</title>
+
+    <link
+        rel="stylesheet"
+        href="style.css"
+    >
+
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     ENCABEZADO
+===================================================== -->
+
+<header class="encabezado">
+
+    <div class="logo">
+
+        <span>
+            🏪
+        </span>
+
+        <div>
+
+            <h1>
+                Pulpería Abdiel
+            </h1>
+
+            <p>
+                Productos de la canasta básica
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <div class="acciones-header">
+
+
+        <!-- CUENTA -->
+
+        <button
+            class="boton-header"
+            onclick="abrirCuenta()"
+        >
+
+            👤
+
+            <span>
+                Mi cuenta
+            </span>
+
+        </button>
+
+
+        <!-- CARRITO -->
+
+        <button
+            class="boton-header carrito-header"
+            onclick="abrirCarrito()"
+        >
+
+            🛒
+
+            <span>
+                Carrito
+            </span>
+
+            <b id="contadorCarrito">
+                0
+            </b>
+
+        </button>
+
+
+    </div>
+
+</header>
+
+
+
+<!-- =====================================================
+     CONTENIDO PRINCIPAL
+===================================================== -->
+
+<main>
+
+
+    <section class="hero">
+
+        <h2>
+            🛒 Compra fácil en Pulpería Abdiel
+        </h2>
+
+        <p>
+            Aparta tus productos y estarán listos
+            cuando vengas a recogerlos.
+        </p>
+
+    </section>
+
+
+
+    <!-- =================================================
+         PRODUCTOS
+    ================================================== -->
+
+    <section class="tienda">
+
+        <div class="titulo-tienda">
+
+            <div>
+
+                <h2>
+                    🛍️ Productos
+                </h2>
+
+                <p>
+                    Canasta básica y más
+                </p>
+
+            </div>
+
+
+            <input
+                id="buscarProducto"
+                class="buscador-tienda"
+                type="search"
+                placeholder="🔎 Buscar producto..."
+            >
+
+        </div>
+
+
+        <div
+            id="productos"
+            class="productos-grid"
+        >
+
+        </div>
+
+    </section>
+
+</main>
+
+
+
+<!-- =====================================================
+     MODAL CARRITO
+===================================================== -->
+
+<div
+    id="modalCarrito"
+    class="modal oculto"
+>
+
+    <div class="modal-contenido">
+
+
+        <div class="modal-header">
+
+            <h2>
+                🛒 Tu carrito
+            </h2>
+
+            <button
+                class="cerrar-modal"
+                onclick="cerrarCarrito()"
+            >
+                ✕
+            </button>
+
+        </div>
+
+
+        <div
+            id="listaCarrito"
+        >
+
+        </div>
+
+
+        <div
+            id="resumenCarrito"
+        >
+
+        </div>
+
+
+    </div>
+
+</div>
+
+
+
+<!-- =====================================================
+     MODAL CUENTA
+===================================================== -->
+
+<div
+    id="modalCuenta"
+    class="modal oculto"
+>
+
+    <div class="modal-contenido">
+
+
+        <div class="modal-header">
+
+            <h2>
+                👤 Mi cuenta
+            </h2>
+
+            <button
+                class="cerrar-modal"
+                onclick="cerrarCuenta()"
+            >
+                ✕
+            </button>
+
+        </div>
+
+
+        <div
+            id="contenidoCuenta"
+        >
+
+        </div>
+
+
+    </div>
+
+</div>
+
+
+
+<!-- =====================================================
+     MODAL CONFIRMAR PEDIDO
+===================================================== -->
+
+<div
+    id="modalPedido"
+    class="modal oculto"
+>
+
+    <div class="modal-contenido">
+
+
+        <div class="modal-header">
+
+            <h2>
+                🧾 Confirmar pedido
+            </h2>
+
+            <button
+                class="cerrar-modal"
+                onclick="cerrarPedido()"
+            >
+                ✕
+            </button>
+
+        </div>
+
+
+        <div>
+
+            <label>
+                Nombre
+            </label>
+
+            <input
+                id="nombrePedido"
+                class="input-formulario"
+                type="text"
+                placeholder="Escribe tu nombre"
+            >
+
+
+            <h3>
+                💰 Forma de pago
+            </h3>
+
+
+            <div
+                class="formas-pago"
+            >
+
+
+                <button
+                    id="botonEfectivo"
+                    class="forma-pago"
+                    onclick="seleccionarPago('efectivo')"
+                >
+
+                    💵
+
+                    <span>
+                        Efectivo
+                    </span>
+
+                </button>
+
+
+                <button
+                    id="botonCredito"
+                    class="forma-pago"
+                    onclick="seleccionarPago('credito')"
+                >
+
+                    💳
+
+                    <span>
+                        Crédito
+                    </span>
+
+                </button>
+
+
+            </div>
+
+
+            <div
+                id="mensajeCredito"
+                class="mensaje-credito oculto"
+            >
+
+                💳
+
+                <p>
+                    El pedido se registrará
+                    en tu cuenta de crédito.
+                </p>
+
+            </div>
+
+
+            <div
+                id="totalConfirmacion"
+                class="factura-total"
+            >
+
+            </div>
+
+
+            <button
+                class="boton-confirmar"
+                onclick="confirmarPedido()"
+            >
+
+                ✅ Confirmar pedido
+
+            </button>
+
+        </div>
+
+
+    </div>
+
+</div>
+
+
+
+<!-- =====================================================
+     MODAL FACTURA
+===================================================== -->
+
+<div
+    id="modalFactura"
+    class="modal oculto"
+>
+
+    <div class="modal-contenido">
+
+
+        <div class="modal-header">
+
+            <h2>
+                🧾 Pedido realizado
+            </h2>
+
+            <button
+                class="cerrar-modal"
+                onclick="cerrarFactura()"
+            >
+                ✕
+            </button>
+
+        </div>
+
+
+        <div
+            id="facturaFinal"
+        >
+
+        </div>
+
+
+    </div>
+
+</div>
+
+
+
+<script>
+
+
+/* =====================================================
+   PRODUCTOS
+===================================================== */
+
+
+const productosIniciales = [
+
+    {
+        id: 1,
+        nombre: "Arroz Progreso",
+        descripcion: "1 libra",
+        precio: 16,
+        emoji: "🍚"
+    },
+
+    {
+        id: 2,
+        nombre: "Arroz Selecto",
+        descripcion: "Media libra",
+        precio: 7,
+        emoji: "🍚"
+    },
+
+    {
+        id: 3,
+        nombre: "Aceite",
+        descripcion: "1 libra",
+        precio: 24,
+        emoji: "🫗"
+    },
+
+    {
+        id: 4,
+        nombre: "Cartón de huevos",
+        descripcion: "30 unidades",
+        precio: 115,
+        emoji: "🥚"
+    },
+
+    {
+        id: 5,
+        nombre: "Huevo",
+        descripcion: "1 unidad",
+        precio: 5,
+        emoji: "🥚"
+    },
+
+    {
+        id: 6,
+        nombre: "Cloro",
+        descripcion: "Bolsa",
+        precio: 7,
+        emoji: "🧴"
+    },
+
+    {
+        id: 7,
+        nombre: "Suavitel",
+        descripcion: "Bolsa pequeña",
+        precio: 7,
+        emoji: "🧴"
+    },
+
+    {
+        id: 8,
+        nombre: "Xedex",
+        descripcion: "1 libra",
+        precio: 16,
+        emoji: "🧼"
+    },
+
+    {
+        id: 9,
+        nombre: "Papel Bingo",
+        descripcion: "1 rollo",
+        precio: 15,
+        emoji: "🧻"
+    },
+
+    {
+        id: 10,
+        nombre: "Papel Bingo",
+        descripcion: "Paquete",
+        precio: 60,
+        emoji: "🧻"
+    },
+
+    {
+        id: 11,
+        nombre: "Papel Encanto",
+        descripcion: "1 rollo",
+        precio: 15,
+        emoji: "🧻"
+    },
+
+    {
+        id: 12,
+        nombre: "Papel Encanto",
+        descripcion: "Paquete",
+        precio: 60,
+        emoji: "🧻"
+    },
+
+    {
+        id: 13,
+        nombre: "Papel Scott",
+        descripcion: "1 rollo",
+        precio: 20,
+        emoji: "🧻"
+    },
+
+    {
+        id: 14,
+        nombre: "Papel Scott",
+        descripcion: "Paquete",
+        precio: 80,
+        emoji: "🧻"
+    },
+
+    {
+        id: 15,
+        nombre: "Chorizo Parrillero Picante",
+        descripcion: "1 unidad",
+        precio: 14,
+        emoji: "🌭"
+    },
+
+    {
+        id: 16,
+        nombre: "Chorizo Parrillero Picante",
+        descripcion: "Paquete",
+        precio: 90,
+        emoji: "🌭"
+    },
+
+    {
+        id: 17,
+        nombre: "Hot Dog de Pollo",
+        descripcion: "1 unidad",
+        precio: 11,
+        emoji: "🌭"
+    },
+
+    {
+        id: 18,
+        nombre: "Mortadela",
+        descripcion: "1 unidad",
+        precio: 15,
+        emoji: "🥩"
+    },
+
+    {
+        id: 19,
+        nombre: "Chuleta de cerdo",
+        descripcion: "1 libra",
+        precio: 47,
+        emoji: "🥩"
+    },
+
+    {
+        id: 20,
+        nombre: "Costillita de cerdo",
+        descripcion: "1 libra",
+        precio: 47,
+        emoji: "🥩"
+    },
+
+    {
+        id: 21,
+        nombre: "Menudos y patas de pollo",
+        descripcion: "1 libra",
+        precio: 23,
+        emoji: "🍗"
+    },
+
+    {
+        id: 22,
+        nombre: "Hot Dog Delicia",
+        descripcion: "1 unidad",
+        precio: 3,
+        emoji: "🌭"
+    },
+
+    {
+        id: 23,
+        nombre: "Longaniza Delicia",
+        descripcion: "1 unidad",
+        precio: 6,
+        emoji: "🌭"
+    },
+
+    {
+        id: 24,
+        nombre: "Carne molida de res Delicia",
+        descripcion: "1 libra",
+        precio: 30,
+        emoji: "🥩"
+    },
+
+    {
+        id: 25,
+        nombre: "Chorizo de cerdo Mi Casita",
+        descripcion: "1 unidad",
+        precio: 20,
+        emoji: "🌭"
+    }
+
+];
+
+
+
+function obtenerProductos() {
+
+    const guardados =
+        localStorage.getItem(
+            "productosAbdiel"
+        );
+
+
+    if (!guardados) {
+
+        localStorage.setItem(
+            "productosAbdiel",
+            JSON.stringify(
+                productosIniciales
+            )
+        );
+
+
+        return productosIniciales;
+
+    }
+
+
+    try {
+
+        const productos =
+            JSON.parse(
+                guardados
+            );
+
+
+        if (
+            !Array.isArray(
+                productos
+            )
+        ) {
+
+            throw new Error();
+
+        }
+
+
+        return productos;
+
+    } catch {
+
+        localStorage.setItem(
+            "productosAbdiel",
+            JSON.stringify(
+                productosIniciales
+            )
+        );
+
+
+        return productosIniciales;
+
+    }
+
+}
+
+
+
+/* =====================================================
+   CARRITO
+===================================================== */
+
+
+let carrito = [];
+
+
+try {
+
+    carrito =
+        JSON.parse(
+            localStorage.getItem(
+                "carritoAbdiel"
+            )
+        ) || [];
+
+} catch {
+
+    carrito = [];
+
+}
+
+
+
+function guardarCarrito() {
+
+    localStorage.setItem(
+        "carritoAbdiel",
+        JSON.stringify(
+            carrito
+        )
+    );
+
+}
+
+
+
+/* =====================================================
+   MOSTRAR PRODUCTOS
+===================================================== */
+
+
+function mostrarProductos(
+    filtro = ""
+) {
+
+
+    const productos =
+        obtenerProductos();
+
+
+    const contenedor =
+        document.getElementById(
+            "productos"
+        );
+
+
+    contenedor.innerHTML = "";
+
+
+    const texto =
+        filtro
+            .toLowerCase()
+            .trim();
+
+
+    const encontrados =
+        productos.filter(
+            producto =>
+                producto.nombre
+                    .toLowerCase()
+                    .includes(texto)
+        );
+
+
+    if (
+        encontrados.length === 0
+    ) {
+
+        contenedor.innerHTML = `
+
+            <div class="carrito-vacio">
+
+                🔎
+
+                <h3>
+                    No encontramos ese producto
+                </h3>
+
+                <p>
+                    Intenta buscar otro.
+                </p>
+
+            </div>
+
+        `;
+
+        return;
+
+    }
+
+
+    encontrados.forEach(
+        producto => {
+
+
+            const tarjeta =
+                document.createElement(
+                    "article"
+                );
+
+
+            tarjeta.className =
+                "producto-card";
+
+
+            tarjeta.innerHTML = `
+
+                <div
+                    class="producto-imagen"
+                >
+
+                    ${
+                        producto.emoji ||
+                        "🛍️"
+                    }
+
+                </div>
+
+
+                <h3>
+
+                    ${producto.nombre}
+
+                </h3>
+
+
+                <p>
+
+                    ${
+                        producto.descripcion ||
+                        ""
+                    }
+
+                </p>
+
+
+                <strong
+                    class="precio-producto"
+                >
+
+                    L${
+                        Number(
+                            producto.precio
+                        ).toFixed(2)
+                    }
+
+                </strong>
+
+
+                <button
+                    class="boton-agregar"
+                    onclick="agregarAlCarrito(${producto.id})"
+                >
+
+                    🛒 Agregar
+
+                </button>
+
+            `;
+
+
+            contenedor.appendChild(
+                tarjeta
+            );
+
+        }
+    );
+
+}
+
+
+
+/* =====================================================
+   AGREGAR AL CARRITO
+===================================================== */
+
+function agregarAlCarrito(
+    id
+) {
+
+
+    const productos =
+        obtenerProductos();
+
+
+    const producto =
+        productos.find(
+            item =>
+                String(item.id) ===
+                String(id)
+        );
+
+
+    if (!producto) {
+
+        alert(
+            "Este producto ya no está disponible."
+        );
+
+        return;
+
+    }
+
+
+    const existente =
+        carrito.find(
+            item =>
+                String(item.id) ===
+                String(id)
+        );
+
+
+    if (existente) {
+
+        existente.cantidad++;
+
+    } else {
+
+        carrito.push({
+
+            id:
+                producto.id,
+
+            nombre:
+                producto.nombre,
+
+            descripcion:
+                producto.descripcion,
+
+            precio:
+                Number(
+                    producto.precio
+                ),
+
+            emoji:
+                producto.emoji,
+
+            cantidad:
+                1
+
+        });
+
+    }
+
+
+    guardarCarrito();
+
+
+    actualizarContador();
+
+
+    mostrarCarrito();
+
+
+    /* pequeño aviso */
+
+    alert(
+        "🛒 " +
+        producto.nombre +
+        " agregado al carrito."
+    );
+
+}
+
+
+
+/* =====================================================
+   CONTADOR
+===================================================== */
+
+function actualizarContador() {
+
+
+    const cantidad =
+        carrito.reduce(
+            (
+                total,
+                producto
+            ) =>
+                total +
+                producto.cantidad,
+            0
+        );
+
+
+    document
+        .getElementById(
+            "contadorCarrito"
+        )
+        .textContent =
+            cantidad;
+
+}
+
+
+
+/* =====================================================
+   ABRIR CARRITO
+===================================================== */
+
+function abrirCarrito() {
+
+    mostrarCarrito();
+
+
+    document
+        .getElementById(
+            "modalCarrito"
+        )
+        .classList
+        .remove("oculto");
+
+}
+
+
+function cerrarCarrito() {
+
+    document
+        .getElementById(
+            "modalCarrito"
+        )
+        .classList
+        .add("oculto");
+
+}
+
+
+
+/* =====================================================
+   MOSTRAR CARRITO
+===================================================== */
+
+function mostrarCarrito() {
+
+
+    const contenedor =
+        document.getElementById(
+            "listaCarrito"
+        );
+
+
+    const resumen =
+        document.getElementById(
+            "resumenCarrito"
+        );
+
+
+    contenedor.innerHTML = "";
+
+
+    if (
+        carrito.length === 0
+    ) {
+
+        contenedor.innerHTML = `
+
+            <div class="carrito-vacio">
+
+                🛒
+
+                <h3>
+                    Tu carrito está vacío
+                </h3>
+
+                <p>
+                    Agrega productos para comenzar.
+                </p>
+
+            </div>
+
+        `;
+
+
+        resumen.innerHTML = "";
+
+
+        return;
+
+    }
+
+
+    carrito.forEach(
+        (producto, indice) => {
+
+
+            const subtotal =
+                Number(
+                    producto.precio
+                ) *
+                producto.cantidad;
+
+
+            const item =
+                document.createElement(
+                    "div"
+                );
+
+
+            item.className =
+                "factura-item";
+
+
+            item.innerHTML = `
+
+                <div>
+
+                    <strong>
+
+                        ${
+                            producto.emoji ||
+                            "🛍️"
+                        }
+
+                        ${producto.nombre}
+
+                    </strong>
+
+
+                    <small>
+
+                        L${
+                            Number(
+                                producto.precio
+                            ).toFixed(2)
+                        }
+                        c/u
+
+                    </small>
+
+                </div>
+
+
+                <div
+                    class="controles-cantidad"
+                >
+
+                    <button
+                        onclick="cambiarCantidad(${indice}, -1)"
+                    >
+                        −
+                    </button>
+
+
+                    <span>
+                        ${producto.cantidad}
+                    </span>
+
+
+                    <button
+                        onclick="cambiarCantidad(${indice}, 1)"
+                    >
+                        +
+                    </button>
+
+
+                </div>
+
+
+                <strong>
+
+                    L${subtotal.toFixed(2)}
+
+                </strong>
+
+
+                <button
+                    class="boton-eliminar"
+                    onclick="eliminarDelCarrito(${indice})"
+                >
+
+                    🗑️
+
+                </button>
+
+            `;
+
+
+            contenedor.appendChild(
+                item
+            );
+
+        }
+    );
+
+
+    const total =
+        calcularTotal();
+
+
+    resumen.innerHTML = `
+
+        <div
+            class="factura-total"
+        >
+
+            <span>
+                Total
+            </span>
+
+            <strong>
+                L${total.toFixed(2)}
+            </strong>
+
+        </div>
+
+
+        <button
+            class="boton-confirmar"
+            onclick="abrirConfirmacion()"
+        >
+
+            ✅ Confirmar pedido
+
+        </button>
+
+    `;
+
+}
+
+
+
+/* =====================================================
+   CANTIDAD
+===================================================== */
+
+function cambiarCantidad(
+    indice,
+    cambio
+) {
+
+
+    carrito[indice].cantidad +=
+        cambio;
+
+
+    if (
+        carrito[indice].cantidad <= 0
+    ) {
+
+        carrito.splice(
+            indice,
+            1
+        );
+
+    }
+
+
+    guardarCarrito();
+
+
+    actualizarContador();
+
+
+    mostrarCarrito();
+
+}
+
+
+
+/* =====================================================
+   ELIMINAR
+===================================================== */
+
+function eliminarDelCarrito(
+    indice
+) {
+
+
+    carrito.splice(
+        indice,
+        1
+    );
+
+
+    guardarCarrito();
+
+
+    actualizarContador();
+
+
+    mostrarCarrito();
+
+}
+
+
+
+/* =====================================================
+   TOTAL
+===================================================== */
+
+function calcularTotal() {
+
+    return carrito.reduce(
+
+        (
+            total,
+            producto
+        ) =>
+
+            total +
+            (
+                Number(
+                    producto.precio
+                ) *
+                Number(
+                    producto.cantidad
+                )
+            ),
+
+        0
+
+    );
+
+}
+
+
+
+/* =====================================================
+   CONFIRMAR PEDIDO
+===================================================== */
+
+let formaPago =
+    "";
+
+
+function abrirConfirmacion() {
+
+
+    if (
+        carrito.length === 0
+    ) {
+
+        alert(
+            "Tu carrito está vacío."
+        );
+
+        return;
+
+    }
+
+
+    const usuario =
+        obtenerUsuarioActual();
+
+
+    const nombreInput =
+        document.getElementById(
+            "nombrePedido"
+        );
+
+
+    if (
+        usuario
+    ) {
+
+        nombreInput.value =
+            usuario.nombre || "";
+
+    } else {
+
+        nombreInput.value = "";
+
+    }
+
+
+    seleccionarPago("");
+
+
+    document
+        .getElementById(
+            "totalConfirmacion"
+        )
+        .innerHTML = `
+
+            <span>
+                Total
+            </span>
+
+            <strong>
+                L${calcularTotal().toFixed(2)}
+            </strong>
+
+        `;
+
+
+    cerrarCarrito();
+
+
+    document
+        .getElementById(
+            "modalPedido"
+        )
+        .classList
+        .remove("oculto");
+
+}
+
+
+function cerrarPedido() {
+
+    document
+        .getElementById(
+            "modalPedido"
+        )
+        .classList
+        .add("oculto");
+
+}
+
+
+
+/* =====================================================
+   FORMA DE PAGO
+===================================================== */
+
+function seleccionarPago(
+    tipo
+) {
+
+
+    formaPago =
+        tipo;
+
+
+    document
+        .getElementById(
+            "botonEfectivo"
+        )
+        .classList
+        .remove("seleccionado");
+
+
+    document
+        .getElementById(
+            "botonCredito"
+        )
+        .classList
+        .remove("seleccionado");
+
+
+    document
+        .getElementById(
+            "mensajeCredito"
+        )
+        .classList
+        .add("oculto");
+
+
+    if (
+        tipo === "efectivo"
+    ) {
+
+        document
+            .getElementById(
+                "botonEfectivo"
+            )
+            .classList
+            .add("seleccionado");
+
+    }
+
+
+    if (
+        tipo === "credito"
+    ) {
+
+        document
+            .getElementById(
+                "botonCredito"
+            )
+            .classList
+            .add("seleccionado");
+
+
+        document
+            .getElementById(
+                "mensajeCredito"
+            )
+            .classList
+            .remove("oculto");
+
+    }
+
+}
+
+
+
+/* =====================================================
+   USUARIO ACTUAL
+===================================================== */
+
+function obtenerUsuarioActual() {
+
+
+    try {
+
+        return JSON.parse(
+            localStorage.getItem(
+                "clienteActualAbdiel"
+            )
+        ) || null;
+
+    } catch {
+
+        return null;
+
+    }
+
+}
+
+
+
+/* =====================================================
+   CLIENTES
+===================================================== */
+
+function obtenerClientes() {
+
+    try {
+
+        return JSON.parse(
+            localStorage.getItem(
+                "clientesAbdiel"
+            )
+        ) || [];
+
+    } catch {
+
+        return [];
+
+    }
+
+}
+
+
+function guardarClientes(
+    clientes
+) {
+
+    localStorage.setItem(
+        "clientesAbdiel",
+        JSON.stringify(
+            clientes
+        )
+    );
+
+}
+
+
+
+/* =====================================================
+   CONFIRMAR PEDIDO
+===================================================== */
+
+function confirmarPedido() {
+
+
+    const nombre =
+        document
+            .getElementById(
+                "nombrePedido"
+            )
+            .value
+            .trim();
+
+
+    if (!nombre) {
+
+        alert(
+            "Escribe tu nombre."
+        );
+
+        return;
+
+    }
+
+
+    if (!formaPago) {
+
+        alert(
+            "Selecciona efectivo o crédito."
+        );
+
+        return;
+
+    }
+
+
+    const usuario =
+        obtenerUsuarioActual();
+
+
+    /*
+        Si elige crédito debe tener cuenta.
+    */
+
+    if (
+        formaPago === "credito" &&
+        !usuario
+    ) {
+
+        alert(
+            "Para comprar a crédito debes iniciar sesión o crear una cuenta."
+        );
+
+
+        cerrarPedido();
+
+
+        abrirCuenta();
+
+
+        return;
+
+    }
+
+
+    const total =
+        calcularTotal();
+
+
+    const pedido = {
+
+        id:
+            Date.now(),
+
+        cliente:
+            nombre,
+
+        clienteId:
+            usuario
+                ? usuario.id
+                : null,
+
+        fecha:
+            new Date()
+                .toLocaleString(
+                    "es-HN"
+                ),
+
+        productos:
+            carrito.map(
+                producto => ({
+
+                    id:
+                        producto.id,
+
+                    nombre:
+                        producto.nombre,
+
+                    precio:
+                        Number(
+                            producto.precio
+                        ),
+
+                    cantidad:
+                        producto.cantidad,
+
+                    descripcion:
+                        producto.descripcion
+
+                })
+            ),
+
+        total:
+            total,
+
+        formaPago:
+            formaPago,
+
+        estado:
+            "Pendiente"
+
+    };
+
+
+    /*
+        Guardar pedido
+    */
+
+    let pedidos = [];
+
+
+    try {
+
+        pedidos =
+            JSON.parse(
+                localStorage.getItem(
+                    "pedidosAbdiel"
+                )
+            ) || [];
+
+    } catch {
+
+        pedidos = [];
+
+    }
+
+
+    pedidos.push(
+        pedido
+    );
+
+
+    localStorage.setItem(
+        "pedidosAbdiel",
+        JSON.stringify(
+            pedidos
+        )
+    );
+
+
+
+    /*
+        Si es crédito,
+        aumentar deuda del cliente.
+    */
+
+    if (
+        formaPago === "credito"
+    ) {
+
+
+        const clientes =
+            obtenerClientes();
+
+
+        const indice =
+            clientes.findIndex(
+                cliente =>
+                    String(
+                        cliente.id
+                    ) ===
+                    String(
+                        usuario.id
+                    )
+            );
+
+
+        if (
+            indice !== -1
+        ) {
+
+
+            const deudaAnterior =
+                Number(
+                    clientes[indice].deuda ||
+                    0
+                );
+
+
+            clientes[indice].deuda =
+                deudaAnterior +
+                total;
+
+
+            if (
+                !clientes[indice]
+                    .movimientos
+            ) {
+
+                clientes[indice]
+                    .movimientos = [];
+
+            }
+
+
+            clientes[indice]
+                .movimientos
+                .push({
+
+                    fecha:
+                        pedido.fecha,
+
+                    total:
+                        total,
+
+                    productos:
+                        pedido.productos
+
+                });
+
+
+            guardarClientes(
+                clientes
+            );
+
+
+            /*
+                Actualizar sesión
+                del cliente.
+            */
+
+            localStorage.setItem(
+
+                "clienteActualAbdiel",
+
+                JSON.stringify(
+                    clientes[indice]
+                )
+
+            );
+
+        }
+
+    }
+
+
+
+    /*
+        Crear factura
+    */
+
+    crearFactura(
+        pedido
+    );
+
+
+    /*
+        Vaciar carrito
+    */
+
+    carrito = [];
+
+
+    guardarCarrito();
+
+
+    actualizarContador();
+
+
+    cerrarPedido();
+
+
+    document
+        .getElementById(
+            "modalFactura"
+        )
+        .classList
+        .remove("oculto");
+
+}
+
+
+
+/* =====================================================
+   FACTURA
+===================================================== */
+
+function crearFactura(
+    pedido
+) {
+
+
+    let productosHTML = "";
+
+
+    pedido.productos.forEach(
+        producto => {
+
+
+            const subtotal =
+                Number(
+                    producto.precio
+                ) *
+                Number(
+                    producto.cantidad
+                );
+
+
+            productosHTML += `
+
+                <div
+                    class="factura-item"
+                >
+
+                    <span>
+
+                        ${
+                            producto.cantidad
+                        }
+                        ×
+                        ${
+                            producto.nombre
+                        }
+
+                    </span>
+
+
+                    <strong>
+
+                        L${subtotal.toFixed(2)}
+
+                    </strong>
+
+                </div>
+
+            `;
+
+        }
+    );
+
+
+    document
+        .getElementById(
+            "facturaFinal"
+        )
+        .innerHTML = `
+
+            <div
+                class="factura"
+            >
+
+
+                <div
+                    class="factura-cabecera"
+                >
+
+                    <h2>
+                        🏪 Pulpería Abdiel
+                    </h2>
+
+                    <p>
+                        Gracias por tu pedido.
+                    </p>
+
+                </div>
+
+
+                <p>
+
+                    <strong>
+                        Pedido:
+                    </strong>
+
+                    #${pedido.id}
+
+                </p>
+
+
+                <p>
+
+                    <strong>
+                        Cliente:
+                    </strong>
+
+                    ${pedido.cliente}
+
+                </p>
+
+
+                <p>
+
+                    <strong>
+                        Fecha:
+                    </strong>
+
+                    ${pedido.fecha}
+
+                </p>
+
+
+                <hr>
+
+
+                ${productosHTML}
+
+
+                <div
+                    class="factura-total"
+                >
+
+                    <span>
+                        TOTAL
+                    </span>
+
+                    <strong>
+
+                        L${Number(
+                            pedido.total
+                        ).toFixed(2)}
+
+                    </strong>
+
+                </div>
+
+
+                <p>
+
+                    <strong>
+                        Forma de pago:
+                    </strong>
+
+                    ${
+                        pedido.formaPago ===
+                        "credito"
+
+                        ? "💳 Crédito"
+
+                        : "💵 Efectivo"
+
+                    }
+
+                </p>
+
+
+                <div
+                    class="mensaje-credito"
+                >
+
+                    📦
+
+                    <p>
+                        Tu pedido quedó registrado.
+                        Estará listo para recogerlo.
+                    </p>
+
+                </div>
+
+
+            </div>
+
+        `;
+
+}
+
+
+function cerrarFactura() {
+
+    document
+        .getElementById(
+            "modalFactura"
+        )
+        .classList
+        .add("oculto");
+
+}
+
+
+
+/* =====================================================
+   CUENTA
+===================================================== */
+
+function abrirCuenta() {
+
+
+    const usuario =
+        obtenerUsuarioActual();
+
+
+    const contenedor =
+        document.getElementById(
+            "contenidoCuenta"
+        );
+
+
+    if (!usuario) {
+
+
+        contenedor.innerHTML = `
+
+            <div class="carrito-vacio">
+
+                👤
+
+                <h3>
+                    No has iniciado sesión
+                </h3>
+
+                <p>
+                    Inicia sesión para consultar
+                    tu cuenta y tus créditos.
+                </p>
+
+
+                <button
+                    class="boton-confirmar"
+                    onclick="irLogin()"
+                >
+
+                    🔐 Iniciar sesión
+
+                </button>
+
+            </div>
+
+        `;
+
+    } else {
+
+
+        const deuda =
+            Number(
+                usuario.deuda || 0
+            );
+
+
+        contenedor.innerHTML = `
+
+            <div class="cuenta-cliente">
+
+
+                <div
+                    class="cliente-portada"
+                >
+
+                    <div
+                        class="avatar-grande"
+                    >
+                        👤
+                    </div>
+
+
+                    <div>
+
+                        <h2>
+                            ${usuario.nombre}
+                        </h2>
+
+                        <p>
+                            ${usuario.usuario || ""}
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div
+                    class="cliente-resumen"
+                >
+
+                    <div>
+
+                        <span>
+                            💳
+                        </span>
+
+                        <small>
+                            Deuda
+                        </small>
+
+                        <strong>
+                            L${deuda.toFixed(2)}
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                ${
+                    deuda > 0
+
+                    ? `
+
+                        <div
+                            class="mensaje-credito"
+                        >
+
+                            ⚠️
+
+                            <p>
+
+                                Tienes una deuda pendiente
+                                de L${deuda.toFixed(2)}.
+
+                            </p>
+
+                        </div>
+
+                    `
+
+                    : `
+
+                        <div
+                            class="mensaje-credito"
+                        >
+
+                            ✅
+
+                            <p>
+                                Tu cuenta está al día.
+                            </p>
+
+                        </div>
+
+                    `
+                }
+
+
+                <button
+                    class="boton-carrito"
+                    onclick="cerrarCuenta()"
+                >
+
+                    Cerrar
+
+                </button>
+
+            </div>
+
+        `;
+
+    }
+
+
+    document
+        .getElementById(
+            "modalCuenta"
+        )
+        .classList
+        .remove("oculto");
+
+}
+
+
+function cerrarCuenta() {
+
+    document
+        .getElementById(
+            "modalCuenta"
+        )
+        .classList
+        .add("oculto");
+
+}
+
+
+function irLogin() {
+
+    window.location.href =
+        "login.html";
+
+}
+
+
+
+/* =====================================================
+   BUSCADOR
+===================================================== */
+
+document
+    .getElementById(
+        "buscarProducto"
+    )
+    .addEventListener(
+        "input",
+        function () {
+
+            mostrarProductos(
+                this.value
+            );
+
+        }
+    );
+
+
+
+/* =====================================================
+   INICIO
+===================================================== */
+
+mostrarProductos();
+
+actualizarContador();
+
+
+</script>
+
+
+</body>
+
+</html>
+```

@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Mi cuenta | Pulpería Abdiel</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="login-body">
+
+    <main class="login-container">
+
+        <div class="login-logo">
+            🏪
+        </div>
+
+        <h1>
+            Pulpería Abdiel
+        </h1>
+
+        <p class="login-subtitulo">
+            Entra a tu cuenta
+        </p>
+
+
+        <!-- LOGIN -->
+
+        <section id="loginSeccion">
+
+            <input
+                type="text"
+                id="loginNombre"
+                class="input-formulario"
+                placeholder="Nombre"
+                autocomplete="username"
+            >
+
+
+            <input
+                type="password"
+                id="loginClave"
+                class="input-formulario"
+                placeholder="Contraseña"
+                autocomplete="current-password"
+            >
+
+
+            <button
+                type="button"
+                id="iniciarSesion"
+                class="boton-login"
+            >
+                🔐 Iniciar sesión
+            </button>
+
+
+            <p class="cambiar-login">
+
+                ¿No tienes cuenta?
+
+                <button
+                    type="button"
+                    id="mostrarRegistro"
+                >
+                    Crear cuenta
+                </button>
+
+            </p>
+
+        </section>
+
+
+        <!-- REGISTRO -->
+
+        <section
+            id="registroSeccion"
+            class="oculto"
+        >
+
+            <h2>
+                Crear cuenta
+            </h2>
+
+
+            <input
+                type="text"
+                id="registroNombre"
+                class="input-formulario"
+                placeholder="Tu nombre"
+            >
+
+
+            <input
+                type="tel"
+                id="registroTelefono"
+                class="input-formulario"
+                placeholder="Número de teléfono"
+            >
+
+
+            <input
+                type="password"
+                id="registroClave"
+                class="input-formulario"
+                placeholder="Crea una contraseña"
+            >
+
+
+            <button
+                type="button"
+                id="crearCuenta"
+                class="boton-login"
+            >
+                👤 Crear mi cuenta
+            </button>
+
+
+            <p class="cambiar-login">
+
+                ¿Ya tienes cuenta?
+
+                <button
+                    type="button"
+                    id="mostrarLogin"
+                >
+                    Iniciar sesión
+                </button>
+
+            </p>
+
+        </section>
+
+
+        <button
+            type="button"
+            class="volver-tienda"
+            onclick="window.location.href='index.html'"
+        >
+            ← Volver a la tienda
+        </button>
+
+    </main>
+
+
+    <script src="login.js"></script>
+
+</body>
+
+</html>

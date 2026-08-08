@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Panel | Pulpería Abdiel</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header class="admin-header">
+
+        <div>
+            <h1>🏪 Pulpería Abdiel</h1>
+            <p>Panel de administración</p>
+        </div>
+
+        <button
+            class="boton-secundario"
+            onclick="window.location.href='admin.html'"
+        >
+            Cerrar sesión
+        </button>
+
+    </header>
+
+
+    <main class="panel">
+
+        <section class="panel-bienvenida">
+
+            <div>
+                <h2>¡Hola! 👋</h2>
+                <p>Administra tu pulpería desde aquí.</p>
+            </div>
+
+            <div
+                id="fechaPanel"
+                class="fecha-panel"
+            ></div>
+
+        </section>
+
+
+        <!-- RESUMEN -->
+
+        <section class="resumen-panel">
+
+            <div class="resumen-card">
+
+                <span class="resumen-icono">
+                    🛒
+                </span>
+
+                <div>
+
+                    <strong id="totalPedidos">
+                        0
+                    </strong>
+
+                    <p>
+                        Pedidos
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="resumen-card">
+
+                <span class="resumen-icono">
+                    🟡
+                </span>
+
+                <div>
+
+                    <strong id="pedidosPendientes">
+                        0
+                    </strong>
+
+                    <p>
+                        Pendientes
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="resumen-card">
+
+                <span class="resumen-icono">
+                    💳
+                </span>
+
+                <div>
+
+                    <strong id="deudaPanel">
+                        L0.00
+                    </strong>
+
+                    <p>
+                        Créditos
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <h2 class="titulo-opciones">
+            Administración
+        </h2>
+
+
+        <!-- OPCIONES -->
+
+        <section class="panel-opciones">
+
+
+            <!-- PRODUCTOS -->
+
+            <button
+                class="opcion opcion-productos"
+                onclick="abrirProductos()"
+            >
+
+                <span class="opcion-icono">
+                    📦
+                </span>
+
+                <span class="opcion-texto">
+
+                    <strong>
+                        Productos
+                    </strong>
+
+                    <small>
+                        Agregar y cambiar precios
+                    </small>
+
+                </span>
+
+                <span class="flecha">
+                    →
+                </span>
+
+            </button>
+
+
+            <!-- PEDIDOS -->
+
+            <button
+                class="opcion opcion-pedidos"
+                onclick="abrirPedidos()"
+            >
+
+                <span class="opcion-icono">
+                    🛒
+                </span>
+
+                <span class="opcion-texto">
+
+                    <strong>
+                        Pedidos
+                    </strong>
+
+                    <small>
+                        Ver y preparar pedidos
+                    </small>
+
+                </span>
+
+                <span
+                    id="badgePedidos"
+                    class="badge-pedidos oculto"
+                >
+                    0
+                </span>
+
+                <span class="flecha">
+                    →
+                </span>
+
+            </button>
+
+
+            <!-- CLIENTES -->
+
+            <button
+                class="opcion opcion-clientes"
+                onclick="abrirClientes()"
+            >
+
+                <span class="opcion-icono">
+                    👥
+                </span>
+
+                <span class="opcion-texto">
+
+                    <strong>
+                        Clientes
+                    </strong>
+
+                    <small>
+                        Administrar clientes
+                    </small>
+
+                </span>
+
+                <span class="flecha">
+                    →
+                </span>
+
+            </button>
+
+
+            <!-- CREDITOS -->
+
+            <button
+                class="opcion opcion-creditos"
+                onclick="abrirCreditos()"
+            >
+
+                <span class="opcion-icono">
+                    💳
+                </span>
+
+                <span class="opcion-texto">
+
+                    <strong>
+                        Créditos
+                    </strong>
+
+                    <small>
+                        Controlar deudas
+                    </small>
+
+                </span>
+
+                <span class="flecha">
+                    →
+                </span>
+
+            </button>
+
+        </section>
+
+    </main>
+
+
+    <script>
+
+        // ===============================
+        // NAVEGACIÓN
+        // ===============================
+
+        function abrirProductos() {
+
+            window.location.href =
+                "productos.html";
+
+        }
+
+
+        function abrirPedidos() {
+
+            window.location.href =
+                "pedidos.html";
+
+        }
+
+
+        function abrirClientes() {
+
+            window.location.href =
+                "creditos.html";
+
+        }
+
+
+        function abrirCreditos() {
+
+            window.location.href =
+                "creditos.html";
+
+        }
+
+
+        // ===============================
+        // FECHA
+        // ===============================
+
+        function mostrarFecha() {
+
+            const fecha =
+                new Date();
+
+            document
+                .getElementById("fechaPanel")
+                .textContent =
+                fecha.toLocaleDateString(
+                    "es-HN",
+                    {
+                        weekday: "long",
+                        day: "numeric",
+                        month: "long",
+                        year: "numeric"
+                    }
+                );
+
+        }
+
+
+        // ===============================
+        // RESUMEN DE PEDIDOS
+        // ===============================
+
+        function actualizarPedidos() {
+
+            const pedidos =
+                JSON.parse(
+                    localStorage.getItem(
+                        "pedidosAbdiel"
+                    )
+                ) || [];
+
+
+            const pendientes =
+                pedidos.filter(
+                    pedido =>
+                        pedido.estado ===
+                        "Pendiente"
+                ).length;
+
+
+            document
+                .getElementById(
+                    "totalPedidos"
+                )
+                .textContent =
+                pedidos.length;
+
+
+            document
+                .getElementById(
+                    "pedidosPendientes"
+                )
+                .textContent =
+                pendientes;
+
+
+            const badge =
+                document.getElementById(
+                    "badgePedidos"
+                );
+
+
+            if (pendientes > 0) {
+
+                badge.textContent =
+                    pendientes;
+
+                badge.classList.remove(
+                    "oculto"
+                );
+
+            } else {
+
+                badge.classList.add(
+                    "oculto"
+                );
+
+            }
+
+        }
+
+
+        // ===============================
+        // DEUDA TOTAL
+        // ===============================
+
+        function actualizarDeuda() {
+
+            const clientes =
+                JSON.parse(
+                    localStorage.getItem(
+                        "clientesAbdiel"
+                    )
+                ) || [];
+
+
+            let total = 0;
+
+
+            clientes.forEach(
+                cliente => {
+
+                    if (
+                        !cliente.movimientos
+                    ) {
+                        return;
+                    }
+
+
+                    cliente.movimientos
+                        .forEach(
+                            movimiento => {
+
+                                if (
+                                    movimiento.tipo ===
+                                    "credito"
+                                ) {
+
+                                    total +=
+                                        Number(
+                                            movimiento.total
+                                        );
+
+                                }
+
+
+                                if (
+                                    movimiento.tipo ===
+                                    "pago"
+                                ) {
+
+                                    total -=
+                                        Number(
+                                            movimiento.total
+                                        );
+
+                                }
+
+                            }
+                        );
+
+                }
+            );
+
+
+            total =
+                Math.max(
+                    total,
+                    0
+                );
+
+
+            document
+                .getElementById(
+                    "deudaPanel"
+                )
+                .textContent =
+                "L" +
+                total.toFixed(2);
+
+        }
+
+
+        mostrarFecha();
+
+        actualizarPedidos();
+
+        actualizarDeuda();
+
+
+        setInterval(
+            function() {
+
+                actualizarPedidos();
+                actualizarDeuda();
+
+            },
+            1000
+        );
+
+    </script>
+
+</body>
+
+</html>

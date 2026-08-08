@@ -1,0 +1,2213 @@
+```html
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Admin | Pulpería Abdiel</title>
+
+    <link
+        rel="stylesheet"
+        href="style.css"
+    >
+
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     ENCABEZADO
+===================================================== -->
+
+<header class="admin-header">
+
+    <div>
+
+        <h1>
+            🏪 Pulpería Abdiel
+        </h1>
+
+        <p>
+            Panel de administración
+        </p>
+
+    </div>
+
+
+    <button
+        class="boton-carrito"
+        onclick="irTienda()"
+    >
+
+        🛒 Tienda
+
+    </button>
+
+</header>
+
+
+
+<!-- =====================================================
+     PANEL PRINCIPAL
+===================================================== -->
+
+<main class="panel">
+
+
+    <!-- ==============================
+         MENÚ PRINCIPAL
+    =============================== -->
+
+    <section id="menuPrincipal">
+
+        <h2>
+            ⚙️ Administración
+        </h2>
+
+
+        <div class="productos-grid">
+
+
+            <!-- PEDIDOS -->
+
+            <button
+                class="producto-card"
+                onclick="abrirSeccion('pedidos')"
+            >
+
+                <div class="producto-imagen">
+                    📦
+                </div>
+
+                <h3>
+                    Pedidos
+                </h3>
+
+                <p>
+                    Ver pedidos de clientes
+                </p>
+
+            </button>
+
+
+
+            <!-- PRODUCTOS -->
+
+            <button
+                class="producto-card"
+                onclick="abrirSeccion('productos')"
+            >
+
+                <div class="producto-imagen">
+                    🛍️
+                </div>
+
+                <h3>
+                    Productos
+                </h3>
+
+                <p>
+                    Agregar y cambiar precios
+                </p>
+
+            </button>
+
+
+
+            <!-- CLIENTES -->
+
+            <button
+                class="producto-card"
+                onclick="abrirSeccion('clientes')"
+            >
+
+                <div class="producto-imagen">
+                    👥
+                </div>
+
+                <h3>
+                    Clientes
+                </h3>
+
+                <p>
+                    Clientes y créditos
+                </p>
+
+            </button>
+
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =================================================
+         PEDIDOS
+    ================================================== -->
+
+    <section
+        id="seccionPedidos"
+        class="seccion-admin oculto"
+    >
+
+        <div class="titulo-seccion">
+
+            <h2>
+                📦 Pedidos
+            </h2>
+
+            <button
+                class="boton-carrito"
+                onclick="volverMenu()"
+            >
+                ← Regresar
+            </button>
+
+        </div>
+
+
+        <div id="listaPedidos">
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =================================================
+         PRODUCTOS
+    ================================================== -->
+
+    <section
+        id="seccionProductos"
+        class="seccion-admin oculto"
+    >
+
+        <div class="titulo-seccion">
+
+            <h2>
+                🛍️ Productos
+            </h2>
+
+            <button
+                class="boton-carrito"
+                onclick="volverMenu()"
+            >
+                ← Regresar
+            </button>
+
+        </div>
+
+
+        <!-- BOTÓN AGREGAR -->
+
+        <button
+            class="boton-confirmar"
+            onclick="mostrarFormulario()"
+        >
+
+            ➕ Agregar producto
+
+        </button>
+
+
+
+        <!-- FORMULARIO -->
+
+        <div
+            id="formularioProducto"
+            class="factura oculto"
+        >
+
+            <h3>
+                ➕ Nuevo producto
+            </h3>
+
+
+            <input
+                id="nuevoNombre"
+                class="input-formulario"
+                type="text"
+                placeholder="Nombre del producto"
+            >
+
+
+            <input
+                id="nuevaDescripcion"
+                class="input-formulario"
+                type="text"
+                placeholder="Descripción (ej. 1 libra)"
+            >
+
+
+            <input
+                id="nuevoPrecio"
+                class="input-formulario"
+                type="number"
+                step="0.01"
+                placeholder="Precio en lempiras"
+            >
+
+
+            <input
+                id="nuevoEmoji"
+                class="input-formulario"
+                type="text"
+                placeholder="Emoji, ejemplo: 🍚"
+            >
+
+
+            <div
+                style="
+                    display:flex;
+                    gap:10px;
+                    flex-wrap:wrap;
+                    margin-top:10px;
+                "
+            >
+
+                <button
+                    class="boton-agregar"
+                    onclick="guardarProducto()"
+                >
+
+                    💾 Guardar
+
+                </button>
+
+
+                <button
+                    class="boton-carrito"
+                    onclick="cerrarFormulario()"
+                >
+
+                    Cancelar
+
+                </button>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- BUSCADOR -->
+
+        <input
+            id="buscarProducto"
+            class="buscador-tienda"
+            type="search"
+            placeholder="🔎 Buscar producto..."
+        >
+
+
+        <!-- LISTA -->
+
+        <div
+            id="listaProductosAdmin"
+        >
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =================================================
+         CLIENTES
+    ================================================== -->
+
+    <section
+        id="seccionClientes"
+        class="seccion-admin oculto"
+    >
+
+        <div class="titulo-seccion">
+
+            <h2>
+                👥 Clientes y créditos
+            </h2>
+
+            <button
+                class="boton-carrito"
+                onclick="volverMenu()"
+            >
+
+                ← Regresar
+
+            </button>
+
+        </div>
+
+
+        <input
+            id="buscarCliente"
+            class="buscador-tienda"
+            type="search"
+            placeholder="🔎 Buscar cliente..."
+        >
+
+
+        <div
+            id="listaClientes"
+        >
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =================================================
+         DETALLE CLIENTE
+    ================================================== -->
+
+    <section
+        id="seccionDetalle"
+        class="seccion-admin oculto"
+    >
+
+        <button
+            class="boton-carrito"
+            onclick="abrirSeccion('clientes')"
+        >
+
+            ← Volver a clientes
+
+        </button>
+
+
+        <div
+            id="detalleCliente"
+            style="margin-top:20px;"
+        >
+
+        </div>
+
+    </section>
+
+
+</main>
+
+
+
+<script>
+
+
+/* =====================================================
+   NAVEGACIÓN
+===================================================== */
+
+const secciones = [
+
+    "menuPrincipal",
+
+    "seccionPedidos",
+
+    "seccionProductos",
+
+    "seccionClientes",
+
+    "seccionDetalle"
+
+];
+
+
+function ocultarSecciones() {
+
+    secciones.forEach(
+        id => {
+
+            const elemento =
+                document.getElementById(
+                    id
+                );
+
+            if (elemento) {
+
+                elemento.classList.add(
+                    "oculto"
+                );
+
+            }
+
+        }
+    );
+
+}
+
+
+function abrirSeccion(
+    nombre
+) {
+
+    ocultarSecciones();
+
+
+    if (
+        nombre === "pedidos"
+    ) {
+
+        document
+            .getElementById(
+                "seccionPedidos"
+            )
+            .classList
+            .remove("oculto");
+
+        mostrarPedidos();
+
+    }
+
+
+    if (
+        nombre === "productos"
+    ) {
+
+        document
+            .getElementById(
+                "seccionProductos"
+            )
+            .classList
+            .remove("oculto");
+
+        mostrarProductosAdmin();
+
+    }
+
+
+    if (
+        nombre === "clientes"
+    ) {
+
+        document
+            .getElementById(
+                "seccionClientes"
+            )
+            .classList
+            .remove("oculto");
+
+        mostrarClientes();
+
+    }
+
+}
+
+
+function volverMenu() {
+
+    ocultarSecciones();
+
+
+    document
+        .getElementById(
+            "menuPrincipal"
+        )
+        .classList
+        .remove("oculto");
+
+}
+
+
+function irTienda() {
+
+    window.location.href =
+        "index.html";
+
+}
+
+
+
+/* =====================================================
+   PRODUCTOS
+===================================================== */
+
+/*
+    Productos iniciales.
+    Solo se utilizan si todavía no existe
+    "productosAbdiel" en el navegador.
+*/
+
+const productosIniciales = [
+
+    {
+        id: 1,
+        nombre: "Arroz Progreso",
+        descripcion: "1 libra",
+        precio: 16,
+        emoji: "🍚"
+    },
+
+    {
+        id: 2,
+        nombre: "Arroz Selecto",
+        descripcion: "Media libra",
+        precio: 7,
+        emoji: "🍚"
+    },
+
+    {
+        id: 3,
+        nombre: "Aceite",
+        descripcion: "1 libra",
+        precio: 24,
+        emoji: "🫗"
+    },
+
+    {
+        id: 4,
+        nombre: "Cartón de huevos",
+        descripcion: "30 unidades",
+        precio: 115,
+        emoji: "🥚"
+    },
+
+    {
+        id: 5,
+        nombre: "Huevo",
+        descripcion: "1 unidad",
+        precio: 5,
+        emoji: "🥚"
+    },
+
+    {
+        id: 6,
+        nombre: "Cloro",
+        descripcion: "Bolsa",
+        precio: 7,
+        emoji: "🧴"
+    },
+
+    {
+        id: 7,
+        nombre: "Suavitel",
+        descripcion: "Bolsa pequeña",
+        precio: 7,
+        emoji: "🧴"
+    },
+
+    {
+        id: 8,
+        nombre: "Xedex",
+        descripcion: "1 libra",
+        precio: 16,
+        emoji: "🧼"
+    },
+
+    {
+        id: 9,
+        nombre: "Papel Bingo",
+        descripcion: "1 rollo",
+        precio: 15,
+        emoji: "🧻"
+    },
+
+    {
+        id: 10,
+        nombre: "Papel Bingo",
+        descripcion: "Paquete",
+        precio: 60,
+        emoji: "🧻"
+    },
+
+    {
+        id: 11,
+        nombre: "Papel Encanto",
+        descripcion: "1 rollo",
+        precio: 15,
+        emoji: "🧻"
+    },
+
+    {
+        id: 12,
+        nombre: "Papel Encanto",
+        descripcion: "Paquete",
+        precio: 60,
+        emoji: "🧻"
+    },
+
+    {
+        id: 13,
+        nombre: "Papel Scott",
+        descripcion: "1 rollo",
+        precio: 20,
+        emoji: "🧻"
+    },
+
+    {
+        id: 14,
+        nombre: "Papel Scott",
+        descripcion: "Paquete",
+        precio: 80,
+        emoji: "🧻"
+    },
+
+    {
+        id: 15,
+        nombre: "Chorizo Parrillero Picante",
+        descripcion: "1 unidad",
+        precio: 14,
+        emoji: "🌭"
+    },
+
+    {
+        id: 16,
+        nombre: "Chorizo Parrillero Picante",
+        descripcion: "Paquete",
+        precio: 90,
+        emoji: "🌭"
+    },
+
+    {
+        id: 17,
+        nombre: "Hot Dog de Pollo",
+        descripcion: "1 unidad",
+        precio: 11,
+        emoji: "🌭"
+    },
+
+    {
+        id: 18,
+        nombre: "Mortadela",
+        descripcion: "1 unidad",
+        precio: 15,
+        emoji: "🥩"
+    },
+
+    {
+        id: 19,
+        nombre: "Chuleta de cerdo",
+        descripcion: "1 libra",
+        precio: 47,
+        emoji: "🥩"
+    },
+
+    {
+        id: 20,
+        nombre: "Costillita de cerdo",
+        descripcion: "1 libra",
+        precio: 47,
+        emoji: "🥩"
+    },
+
+    {
+        id: 21,
+        nombre: "Menudos y patas de pollo",
+        descripcion: "1 libra",
+        precio: 23,
+        emoji: "🍗"
+    },
+
+    {
+        id: 22,
+        nombre: "Hot Dog Delicia",
+        descripcion: "1 unidad",
+        precio: 3,
+        emoji: "🌭"
+    },
+
+    {
+        id: 23,
+        nombre: "Longaniza Delicia",
+        descripcion: "1 unidad",
+        precio: 6,
+        emoji: "🌭"
+    },
+
+    {
+        id: 24,
+        nombre: "Carne molida de res Delicia",
+        descripcion: "1 libra",
+        precio: 30,
+        emoji: "🥩"
+    },
+
+    {
+        id: 25,
+        nombre: "Chorizo de cerdo Mi Casita",
+        descripcion: "1 unidad",
+        precio: 20,
+        emoji: "🌭"
+    }
+
+];
+
+
+
+function obtenerProductos() {
+
+    const guardados =
+        localStorage.getItem(
+            "productosAbdiel"
+        );
+
+
+    if (!guardados) {
+
+        localStorage.setItem(
+            "productosAbdiel",
+            JSON.stringify(
+                productosIniciales
+            )
+        );
+
+
+        return productosIniciales;
+
+    }
+
+
+    try {
+
+        return JSON.parse(
+            guardados
+        );
+
+    } catch (error) {
+
+        localStorage.setItem(
+            "productosAbdiel",
+            JSON.stringify(
+                productosIniciales
+            )
+        );
+
+
+        return productosIniciales;
+
+    }
+
+}
+
+
+function guardarProductos(
+    productos
+) {
+
+    localStorage.setItem(
+        "productosAbdiel",
+        JSON.stringify(
+            productos
+        )
+    );
+
+}
+
+
+
+/* =====================================================
+   MOSTRAR PRODUCTOS ADMIN
+===================================================== */
+
+function mostrarProductosAdmin(
+    filtro = ""
+) {
+
+    const productos =
+        obtenerProductos();
+
+
+    const contenedor =
+        document.getElementById(
+            "listaProductosAdmin"
+        );
+
+
+    contenedor.innerHTML = "";
+
+
+    const texto =
+        filtro
+            .toLowerCase()
+            .trim();
+
+
+    const lista =
+        productos.filter(
+            producto =>
+                producto.nombre
+                    .toLowerCase()
+                    .includes(texto)
+        );
+
+
+    if (
+        lista.length === 0
+    ) {
+
+        contenedor.innerHTML = `
+
+            <div class="carrito-vacio">
+
+                🔎
+
+                <h3>
+                    No encontramos productos
+                </h3>
+
+                <p>
+                    Intenta con otro nombre.
+                </p>
+
+            </div>
+
+        `;
+
+        return;
+
+    }
+
+
+    lista.forEach(
+        producto => {
+
+
+            const tarjeta =
+                document.createElement(
+                    "div"
+                );
+
+
+            tarjeta.className =
+                "factura";
+
+
+            tarjeta.style.marginBottom =
+                "15px";
+
+
+            tarjeta.innerHTML = `
+
+                <div
+                    style="
+                        display:flex;
+                        align-items:center;
+                        gap:15px;
+                    "
+                >
+
+                    <div
+                        class="producto-imagen"
+                    >
+
+                        ${
+                            producto.emoji ||
+                            "🛍️"
+                        }
+
+                    </div>
+
+
+                    <div>
+
+                        <h3>
+                            ${producto.nombre}
+                        </h3>
+
+                        <p>
+                            ${
+                                producto.descripcion ||
+                                ""
+                            }
+                        </p>
+
+                        <strong
+                            style="
+                                font-size:20px;
+                            "
+                        >
+
+                            L${
+                                Number(
+                                    producto.precio
+                                ).toFixed(2)
+                            }
+
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <div
+                    style="
+                        display:flex;
+                        gap:10px;
+                        flex-wrap:wrap;
+                        margin-top:15px;
+                    "
+                >
+
+                    <button
+                        class="boton-agregar"
+                        onclick="cambiarPrecio('${producto.id}')"
+                    >
+
+                        ✏️ Cambiar precio
+
+                    </button>
+
+
+                    <button
+                        class="boton-confirmar"
+                        onclick="eliminarProducto('${producto.id}')"
+                    >
+
+                        🗑️ Eliminar
+
+                    </button>
+
+                </div>
+
+            `;
+
+
+            contenedor.appendChild(
+                tarjeta
+            );
+
+        }
+    );
+
+}
+
+
+
+/* =====================================================
+   FORMULARIO PRODUCTO
+===================================================== */
+
+function mostrarFormulario() {
+
+    document
+        .getElementById(
+            "formularioProducto"
+        )
+        .classList
+        .remove("oculto");
+
+}
+
+
+function cerrarFormulario() {
+
+    document
+        .getElementById(
+            "formularioProducto"
+        )
+        .classList
+        .add("oculto");
+
+}
+
+
+
+/* =====================================================
+   GUARDAR NUEVO PRODUCTO
+===================================================== */
+
+function guardarProducto() {
+
+
+    const nombre =
+        document
+            .getElementById(
+                "nuevoNombre"
+            )
+            .value
+            .trim();
+
+
+    const descripcion =
+        document
+            .getElementById(
+                "nuevaDescripcion"
+            )
+            .value
+            .trim();
+
+
+    const precio =
+        Number(
+            document
+                .getElementById(
+                    "nuevoPrecio"
+                )
+                .value
+        );
+
+
+    const emoji =
+        document
+            .getElementById(
+                "nuevoEmoji"
+            )
+            .value
+            .trim();
+
+
+    if (
+        !nombre
+    ) {
+
+        alert(
+            "Escribe el nombre del producto."
+        );
+
+        return;
+
+    }
+
+
+    if (
+        !Number.isFinite(
+            precio
+        ) ||
+        precio <= 0
+    ) {
+
+        alert(
+            "Escribe un precio válido."
+        );
+
+        return;
+
+    }
+
+
+    const productos =
+        obtenerProductos();
+
+
+    productos.push({
+
+        id:
+            Date.now(),
+
+        nombre:
+            nombre,
+
+        descripcion:
+            descripcion,
+
+        precio:
+            precio,
+
+        emoji:
+            emoji || "🛍️"
+
+    });
+
+
+    guardarProductos(
+        productos
+    );
+
+
+    document
+        .getElementById(
+            "nuevoNombre"
+        )
+        .value = "";
+
+
+    document
+        .getElementById(
+            "nuevaDescripcion"
+        )
+        .value = "";
+
+
+    document
+        .getElementById(
+            "nuevoPrecio"
+        )
+        .value = "";
+
+
+    document
+        .getElementById(
+            "nuevoEmoji"
+        )
+        .value = "";
+
+
+    cerrarFormulario();
+
+
+    mostrarProductosAdmin();
+
+
+    alert(
+        "✅ Producto agregado correctamente."
+    );
+
+}
+
+
+
+/* =====================================================
+   CAMBIAR PRECIO
+===================================================== */
+
+function cambiarPrecio(
+    id
+) {
+
+
+    const productos =
+        obtenerProductos();
+
+
+    const producto =
+        productos.find(
+            item =>
+                String(item.id) ===
+                String(id)
+        );
+
+
+    if (!producto) {
+
+        alert(
+            "No se encontró el producto."
+        );
+
+        return;
+
+    }
+
+
+    const nuevoPrecio =
+        prompt(
+
+            "Producto: " +
+            producto.nombre +
+
+            "\nPrecio actual: L" +
+            Number(
+                producto.precio
+            ).toFixed(2) +
+
+            "\n\nEscribe el nuevo precio:"
+
+        );
+
+
+    if (
+        nuevoPrecio === null
+    ) {
+
+        return;
+
+    }
+
+
+    const precio =
+        Number(
+            nuevoPrecio
+        );
+
+
+    if (
+        !Number.isFinite(
+            precio
+        ) ||
+        precio <= 0
+    ) {
+
+        alert(
+            "El precio no es válido."
+        );
+
+        return;
+
+    }
+
+
+    producto.precio =
+        precio;
+
+
+    guardarProductos(
+        productos
+    );
+
+
+    mostrarProductosAdmin();
+
+
+    alert(
+        "✅ Precio actualizado a L" +
+        precio.toFixed(2)
+    );
+
+}
+
+
+
+/* =====================================================
+   ELIMINAR PRODUCTO
+===================================================== */
+
+function eliminarProducto(
+    id
+) {
+
+
+    const productos =
+        obtenerProductos();
+
+
+    const producto =
+        productos.find(
+            item =>
+                String(item.id) ===
+                String(id)
+        );
+
+
+    if (!producto) {
+
+        return;
+
+    }
+
+
+    const confirmar =
+        confirm(
+
+            "¿Eliminar " +
+            producto.nombre +
+            "?"
+
+        );
+
+
+    if (!confirmar) {
+
+        return;
+
+    }
+
+
+    const nuevosProductos =
+        productos.filter(
+            item =>
+                String(item.id) !==
+                String(id)
+        );
+
+
+    guardarProductos(
+        nuevosProductos
+    );
+
+
+    mostrarProductosAdmin();
+
+
+    alert(
+        "🗑️ Producto eliminado."
+    );
+
+}
+
+
+
+/* =====================================================
+   BUSCADOR PRODUCTOS
+===================================================== */
+
+document
+    .getElementById(
+        "buscarProducto"
+    )
+    .addEventListener(
+        "input",
+        function () {
+
+            mostrarProductosAdmin(
+                this.value
+            );
+
+        }
+    );
+
+
+
+/* =====================================================
+   PEDIDOS
+===================================================== */
+
+function obtenerPedidos() {
+
+    return JSON.parse(
+        localStorage.getItem(
+            "pedidosAbdiel"
+        )
+    ) || [];
+
+}
+
+
+function mostrarPedidos() {
+
+
+    const pedidos =
+        obtenerPedidos();
+
+
+    const contenedor =
+        document.getElementById(
+            "listaPedidos"
+        );
+
+
+    contenedor.innerHTML = "";
+
+
+    if (
+        pedidos.length === 0
+    ) {
+
+        contenedor.innerHTML = `
+
+            <div class="carrito-vacio">
+
+                📦
+
+                <h3>
+                    No hay pedidos
+                </h3>
+
+                <p>
+                    Cuando un cliente haga
+                    un pedido aparecerá aquí.
+                </p>
+
+            </div>
+
+        `;
+
+        return;
+
+    }
+
+
+    pedidos
+        .slice()
+        .reverse()
+        .forEach(
+            pedido => {
+
+
+                let productosHTML = "";
+
+
+                (
+                    pedido.productos ||
+                    []
+                )
+                .forEach(
+                    producto => {
+
+
+                        const subtotal =
+                            Number(
+                                producto.precio
+                            ) *
+                            Number(
+                                producto.cantidad
+                            );
+
+
+                        productosHTML += `
+
+                            <div
+                                class="factura-item"
+                            >
+
+                                <span>
+
+                                    ${
+                                        producto.cantidad
+                                    }
+                                    ×
+                                    ${
+                                        producto.nombre
+                                    }
+
+                                </span>
+
+
+                                <strong>
+
+                                    L${
+                                        subtotal.toFixed(2)
+                                    }
+
+                                </strong>
+
+                            </div>
+
+                        `;
+
+                    }
+                );
+
+
+                const tarjeta =
+                    document.createElement(
+                        "div"
+                    );
+
+
+                tarjeta.className =
+                    "factura";
+
+
+                tarjeta.style.marginBottom =
+                    "20px";
+
+
+                tarjeta.innerHTML = `
+
+                    <h3>
+                        📦 Pedido #${pedido.id}
+                    </h3>
+
+
+                    <p>
+                        👤 ${pedido.cliente || "Cliente"}
+                    </p>
+
+
+                    <p>
+                        🕐 ${pedido.fecha || ""}
+                    </p>
+
+
+                    ${productosHTML}
+
+
+                    <div
+                        class="factura-total"
+                    >
+
+                        <span>
+                            Total
+                        </span>
+
+                        <strong>
+                            L${Number(
+                                pedido.total || 0
+                            ).toFixed(2)}
+                        </strong>
+
+                    </div>
+
+
+                    <p>
+
+                        <strong>
+                            Forma de pago:
+                        </strong>
+
+                        ${
+                            pedido.formaPago ===
+                            "credito"
+                                ? "💳 Crédito"
+                                : "💵 Efectivo"
+                        }
+
+                    </p>
+
+
+                    <p>
+
+                        <strong>
+                            Estado:
+                        </strong>
+
+                        ${
+                            pedido.estado ||
+                            "Pendiente"
+                        }
+
+                    </p>
+
+
+                    <button
+                        class="boton-agregar"
+                        onclick="marcarListo(${pedido.id})"
+                    >
+
+                        ${
+                            pedido.estado === "Listo"
+                                ? "✅ Ya está listo"
+                                : "✅ Marcar como listo"
+                        }
+
+                    </button>
+
+                `;
+
+
+                contenedor.appendChild(
+                    tarjeta
+                );
+
+            }
+        );
+
+}
+
+
+
+function marcarListo(
+    id
+) {
+
+
+    const pedidos =
+        obtenerPedidos();
+
+
+    const pedido =
+        pedidos.find(
+            item =>
+                item.id === id
+        );
+
+
+    if (!pedido) {
+
+        return;
+
+    }
+
+
+    pedido.estado =
+        "Listo";
+
+
+    localStorage.setItem(
+        "pedidosAbdiel",
+        JSON.stringify(
+            pedidos
+        )
+    );
+
+
+    mostrarPedidos();
+
+}
+
+
+
+/* =====================================================
+   CLIENTES
+===================================================== */
+
+function obtenerClientes() {
+
+    return JSON.parse(
+        localStorage.getItem(
+            "clientesAbdiel"
+        )
+    ) || [];
+
+}
+
+
+function guardarClientes(
+    clientes
+) {
+
+    localStorage.setItem(
+        "clientesAbdiel",
+        JSON.stringify(
+            clientes
+        )
+    );
+
+}
+
+
+function mostrarClientes(
+    filtro = ""
+) {
+
+
+    const clientes =
+        obtenerClientes();
+
+
+    const contenedor =
+        document.getElementById(
+            "listaClientes"
+        );
+
+
+    contenedor.innerHTML = "";
+
+
+    const texto =
+        filtro
+            .toLowerCase()
+            .trim();
+
+
+    const encontrados =
+        clientes.filter(
+            cliente =>
+
+                String(
+                    cliente.nombre || ""
+                )
+                .toLowerCase()
+                .includes(texto)
+
+                ||
+
+                String(
+                    cliente.usuario || ""
+                )
+                .toLowerCase()
+                .includes(texto)
+        );
+
+
+    if (
+        encontrados.length === 0
+    ) {
+
+        contenedor.innerHTML = `
+
+            <div class="carrito-vacio">
+
+                👥
+
+                <h3>
+                    No hay clientes registrados
+                </h3>
+
+                <p>
+                    Los clientes aparecerán
+                    cuando se registren.
+                </p>
+
+            </div>
+
+        `;
+
+        return;
+
+    }
+
+
+    encontrados.forEach(
+        cliente => {
+
+
+            const deuda =
+                Number(
+                    cliente.deuda || 0
+                );
+
+
+            const tarjeta =
+                document.createElement(
+                    "div"
+                );
+
+
+            tarjeta.className =
+                "factura";
+
+
+            tarjeta.style.marginBottom =
+                "15px";
+
+
+            tarjeta.innerHTML = `
+
+                <div>
+
+                    <h3>
+                        👤 ${cliente.nombre}
+                    </h3>
+
+
+                    <p>
+                        Usuario:
+                        ${
+                            cliente.usuario ||
+                            "Sin usuario"
+                        }
+                    </p>
+
+
+                    <h2>
+
+                        💳 L${deuda.toFixed(2)}
+
+                    </h2>
+
+
+                    <small>
+                        Deuda actual
+                    </small>
+
+                </div>
+
+
+                <button
+                    class="boton-agregar"
+                    onclick="verCliente('${cliente.id}')"
+                >
+
+                    👁️ Ver cuenta
+
+                </button>
+
+            `;
+
+
+            contenedor.appendChild(
+                tarjeta
+            );
+
+        }
+    );
+
+}
+
+
+
+/* =====================================================
+   BUSCADOR CLIENTES
+===================================================== */
+
+document
+    .getElementById(
+        "buscarCliente"
+    )
+    .addEventListener(
+        "input",
+        function () {
+
+            mostrarClientes(
+                this.value
+            );
+
+        }
+    );
+
+
+
+/* =====================================================
+   DETALLE CLIENTE
+===================================================== */
+
+function verCliente(
+    id
+) {
+
+
+    const clientes =
+        obtenerClientes();
+
+
+    const cliente =
+        clientes.find(
+            item =>
+                String(item.id) ===
+                String(id)
+        );
+
+
+    if (!cliente) {
+
+        alert(
+            "Cliente no encontrado."
+        );
+
+        return;
+
+    }
+
+
+    ocultarSecciones();
+
+
+    document
+        .getElementById(
+            "seccionDetalle"
+        )
+        .classList
+        .remove("oculto");
+
+
+    const deuda =
+        Number(
+            cliente.deuda || 0
+        );
+
+
+    const movimientos =
+        cliente.movimientos || [];
+
+
+    let historial = "";
+
+
+    movimientos
+        .slice()
+        .reverse()
+        .forEach(
+            movimiento => {
+
+
+                historial += `
+
+                    <div
+                        class="factura"
+                        style="
+                            margin-bottom:15px;
+                        "
+                    >
+
+                        <p>
+                            📅 ${
+                                movimiento.fecha ||
+                                ""
+                            }
+                        </p>
+
+
+                        <p>
+                            💳 Crédito
+                        </p>
+
+
+                        <strong>
+
+                            L${
+                                Number(
+                                    movimiento.total ||
+                                    0
+                                ).toFixed(2)
+                            }
+
+                        </strong>
+
+                    </div>
+
+                `;
+
+            }
+        );
+
+
+    if (
+        !historial
+    ) {
+
+        historial = `
+
+            <div class="carrito-vacio">
+
+                📋
+
+                <p>
+                    No hay movimientos.
+                </p>
+
+            </div>
+
+        `;
+
+    }
+
+
+    document
+        .getElementById(
+            "detalleCliente"
+        )
+        .innerHTML = `
+
+            <div class="factura">
+
+
+                <div
+                    style="
+                        display:flex;
+                        align-items:center;
+                        gap:15px;
+                    "
+                >
+
+                    <div
+                        class="producto-imagen"
+                    >
+                        👤
+                    </div>
+
+
+                    <div>
+
+                        <h2>
+                            ${cliente.nombre}
+                        </h2>
+
+                        <p>
+                            ${
+                                cliente.usuario ||
+                                ""
+                            }
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <hr>
+
+
+                <h2>
+                    💳 Deuda:
+                    L${deuda.toFixed(2)}
+                </h2>
+
+
+                ${
+                    deuda > 0
+
+                    ? `
+
+                        <button
+                            class="boton-confirmar"
+                            onclick="registrarPago('${cliente.id}')"
+                        >
+
+                            💰 Registrar pago
+
+                        </button>
+
+                    `
+
+                    : `
+
+                        <div class="carrito-vacio">
+
+                            ✅
+                            Cuenta al día
+
+                        </div>
+
+                    `
+                }
+
+
+            </div>
+
+
+            <h2>
+                📋 Historial
+            </h2>
+
+
+            ${historial}
+
+        `;
+
+}
+
+
+
+/* =====================================================
+   REGISTRAR PAGO
+===================================================== */
+
+function registrarPago(
+    id
+) {
+
+
+    const clientes =
+        obtenerClientes();
+
+
+    const indice =
+        clientes.findIndex(
+            cliente =>
+                String(cliente.id) ===
+                String(id)
+        );
+
+
+    if (
+        indice === -1
+    ) {
+
+        return;
+
+    }
+
+
+    const deuda =
+        Number(
+            clientes[indice].deuda || 0
+        );
+
+
+    if (
+        deuda <= 0
+    ) {
+
+        alert(
+            "Este cliente no tiene deuda."
+        );
+
+        return;
+
+    }
+
+
+    const entrada =
+        prompt(
+
+            "Deuda actual: L" +
+            deuda.toFixed(2) +
+
+            "\n\n¿Cuánto pagó?"
+
+        );
+
+
+    if (
+        entrada === null
+    ) {
+
+        return;
+
+    }
+
+
+    const pago =
+        Number(
+            entrada
+        );
+
+
+    if (
+        !Number.isFinite(pago) ||
+        pago <= 0
+    ) {
+
+        alert(
+            "Cantidad no válida."
+        );
+
+        return;
+
+    }
+
+
+    if (
+        pago > deuda
+    ) {
+
+        alert(
+            "El pago no puede superar la deuda."
+        );
+
+        return;
+
+    }
+
+
+    clientes[indice].deuda =
+        deuda -
+        pago;
+
+
+    if (
+        !clientes[indice].pagos
+    ) {
+
+        clientes[indice].pagos = [];
+
+    }
+
+
+    clientes[indice]
+        .pagos
+        .push({
+
+            fecha:
+                new Date()
+                    .toLocaleString(
+                        "es-HN"
+                    ),
+
+            cantidad:
+                pago
+
+        });
+
+
+    guardarClientes(
+        clientes
+    );
+
+
+    verCliente(
+        id
+    );
+
+
+    alert(
+        "✅ Pago registrado."
+    );
+
+}
+
+
+
+/* =====================================================
+   INICIO
+===================================================== */
+
+ocultarSecciones();
+
+
+document
+    .getElementById(
+        "menuPrincipal"
+    )
+    .classList
+    .remove("oculto");
+
+
+</script>
+
+
+</body>
+
+</html>
+```

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Pedidos | Pulpería Abdiel</title>
+
+    <link
+        rel="stylesheet"
+        href="style.css"
+    >
+
+</head>
+
+<body class="pagina-admin">
+
+    <header class="admin-header">
+
+        <div>
+            <h1>🛒 Pedidos</h1>
+            <p>Pulpería Abdiel</p>
+        </div>
+
+        <button
+            id="volverPanel"
+            class="boton-secundario"
+        >
+            ← Panel
+        </button>
+
+    </header>
+
+
+    <main class="panel">
+
+        <div class="pedidos-titulo">
+
+            <div>
+                <h2>Pedidos recibidos</h2>
+
+                <p>
+                    Administra los pedidos de tus clientes.
+                </p>
+            </div>
+
+            <div
+                id="contadorPedidos"
+                class="contador-pedidos"
+            >
+                0 pendientes
+            </div>
+
+        </div>
+
+
+        <div
+            id="listaPedidos"
+            class="lista-pedidos"
+        ></div>
+
+    </main>
+
+
+    <!-- VENTANA DE DETALLES -->
+
+    <div
+        id="modalPedido"
+        class="modal-pedido oculto"
+    >
+
+        <div class="modal-contenido">
+
+            <button
+                id="cerrarModal"
+                class="cerrar-modal"
+            >
+                ×
+            </button>
+
+
+            <div id="detallePedido"></div>
+
+        </div>
+
+    </div>
+
+
+    <script src="pedidos.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Clientes y Créditos - Pulpería Abdiel</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header class="admin-header">
+
+        <div>
+            <h1>💳 Clientes y Créditos</h1>
+            <p>Pulpería Abdiel</p>
+        </div>
+
+        <button
+            type="button"
+            class="boton-secundario"
+            id="volverPanel"
+        >
+            ← Panel
+        </button>
+
+    </header>
+
+
+    <main class="panel">
+
+        <section class="resumen-panel">
+
+            <div class="resumen-card">
+                <span class="resumen-icono">👥</span>
+
+                <div>
+                    <strong id="totalClientes">0</strong>
+                    <p>Clientes</p>
+                </div>
+            </div>
+
+
+            <div class="resumen-card">
+                <span class="resumen-icono">🔴</span>
+
+                <div>
+                    <strong id="clientesDeuda">0</strong>
+                    <p>Con deuda</p>
+                </div>
+            </div>
+
+
+            <div class="resumen-card">
+                <span class="resumen-icono">💰</span>
+
+                <div>
+                    <strong id="deudaTotal">L0.00</strong>
+                    <p>Deuda total</p>
+                </div>
+            </div>
+
+        </section>
+
+
+        <div class="acciones-creditos">
+
+            <button
+                type="button"
+                class="boton-nuevo-cliente"
+                id="nuevoCliente"
+            >
+                ➕ Registrar cliente
+            </button>
+
+
+            <div class="buscador-creditos">
+
+                🔎
+
+                <input
+                    type="text"
+                    id="buscar"
+                    placeholder="Buscar cliente..."
+                >
+
+            </div>
+
+        </div>
+
+
+        <h2>Mis clientes</h2>
+
+        <div
+            id="listaClientes"
+            class="lista-clientes"
+        ></div>
+
+    </main>
+
+
+    <!-- MODAL NUEVO CLIENTE -->
+
+    <div
+        id="modalCliente"
+        class="modal-pedido oculto"
+    >
+
+        <div class="modal-contenido">
+
+            <button
+                type="button"
+                class="cerrar-modal"
+                id="cerrarModal"
+            >
+                ×
+            </button>
+
+            <h2>👤 Registrar cliente</h2>
+
+            <p>
+                Ingresa los datos del cliente.
+            </p>
+
+
+            <label>
+                Nombre
+            </label>
+
+            <input
+                id="nombre"
+                class="input-formulario"
+                type="text"
+                placeholder="Ej. Juan Pérez"
+            >
+
+
+            <label>
+                Teléfono
+            </label>
+
+            <input
+                id="telefono"
+                class="input-formulario"
+                type="tel"
+                placeholder="Opcional"
+            >
+
+
+            <button
+                type="button"
+                class="boton-guardar"
+                id="guardar"
+            >
+                💾 Guardar cliente
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- MODAL CUENTA -->
+
+    <div
+        id="modalCuenta"
+        class="modal-pedido oculto"
+    >
+
+        <div class="modal-contenido">
+
+            <button
+                type="button"
+                class="cerrar-modal"
+                id="cerrarCuenta"
+            >
+                ×
+            </button>
+
+            <div id="cuenta"></div>
+
+        </div>
+
+    </div>
+
+
+    <script src="creditos.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Mi cuenta | Pulpería Abdiel</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header class="admin-header">
+
+        <div>
+            <h1>🏪 Pulpería Abdiel</h1>
+            <p>Mi cuenta</p>
+        </div>
+
+        <button
+            class="boton-secundario"
+            id="cerrarSesion"
+        >
+            Cerrar sesión
+        </button>
+
+    </header>
+
+
+    <main class="panel">
+
+        <section class="cuenta-cliente">
+
+            <div class="cliente-portada">
+
+                <div class="avatar-grande">
+                    👤
+                </div>
+
+                <div>
+
+                    <h2 id="nombreCliente">
+                        Cliente
+                    </h2>
+
+                    <p id="telefonoCliente">
+                        —
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="cliente-resumen">
+
+                <div>
+
+                    <span>
+                        💳
+                    </span>
+
+                    <small>
+                        Mi deuda
+                    </small>
+
+                    <strong id="deudaCliente">
+                        L0.00
+                    </strong>
+
+                </div>
+
+
+                <div>
+
+                    <span>
+                        🛒
+                    </span>
+
+                    <small>
+                        Mis pedidos
+                    </small>
+
+                    <strong id="pedidosCliente">
+                        0
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+            <h2>
+                📋 Historial
+            </h2>
+
+
+            <div
+                id="historialCliente"
+                class="historial"
+            ></div>
+
+        </section>
+
+    </main>
+
+
+    <script src="cliente.js"></script>
+
+</body>
+
+</html>
